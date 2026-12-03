@@ -129,7 +129,9 @@ func (s *Service) Register(ctx context.Context, in RegisterInput) error {
 }
 func (s *Service) send(ctx context.Context, email, purpose, token string) {
 	if e := s.Mail.Send(ctx, email, purpose, token); e != nil {
-		s.Log.Warn("mail delivery failed; resend is available", "purpose", purpose)
+		if s.Log != nil {
+			s.Log.Warn("mail delivery failed; resend is available", "purpose", purpose, "smtp_error", e.Error())
+		}
 	}
 }
 func (s *Service) RequestToken(ctx context.Context, email, purpose string) error {
