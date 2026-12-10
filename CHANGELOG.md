@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.0](https://github.com/Hasras-code/PMT_WEB/compare/v1.13.0...v1.14.0) (2026-12-10)
+
+
+### Features
+
+* add role permissions for CONTENT_MANAGER to manage public content ([13740fd](https://github.com/Hasras-code/PMT_WEB/commit/13740fd754efee88f265642ff15baea2cae356d1))
+
 ## [1.13.0](https://github.com/Hasras-code/PMT_WEB/compare/v1.12.0...v1.13.0) (2026-11-23)
 
 
