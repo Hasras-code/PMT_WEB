@@ -372,7 +372,16 @@ export default function PublicContent() {
     }
   };
 
-  return access && !canContribute ? (
+  if (!access) {
+    return (
+      <Card className="p-8">
+        <h1 className="text-xl font-semibold text-ink">Public Content</h1>
+        <p className="mt-2 text-sm text-muted">Checking your access…</p>
+      </Card>
+    );
+  }
+
+  return !canContribute ? (
     <Card className="p-8">
       <h1 className="text-xl font-semibold text-ink">Public Content</h1>
       <p className="mt-2 text-sm text-muted">You do not have permission to manage the public website.</p>
